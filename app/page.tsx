@@ -78,17 +78,24 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-600">
-              Taller industrial
+              Quiénes somos
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Tecnología de planta con una visión humana
+              Taller familiar con tecnología de planta
             </h2>
           </div>
-          <p className="text-base leading-7 text-muted-foreground sm:text-lg">
-            En TXIRBIL mecanizamos piezas a plano para sectores exigentes.
-            La plataforma reúne la experiencia del taller con datos claros de
-            producción, calidad y mantenimiento.
-          </p>
+          <div className="text-base leading-7 text-muted-foreground sm:text-lg">
+            <p>
+              TXIRBIL Mecanizados S.L. es una empresa familiar fundada en 1994
+              en Bizkaia. Fabricamos piezas a plano por subcontratación para
+              clientes exigentes.
+            </p>
+            <p className="mt-4">
+              Nuestra plantilla de 34 personas trabaja con producción,
+              calidad y mantenimiento conectados para tomar decisiones con
+              datos reales.
+            </p>
+          </div>
         </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -123,6 +130,72 @@ export default function Home() {
               </div>
               <h3 className="font-semibold">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y bg-slate-50/70 px-5 py-16 dark:bg-slate-950/40 lg:py-20">
+        <div className="mx-auto w-full max-w-6xl">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-600">
+            Sectores
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+            Mecánica de precisión para industrias exigentes
+          </h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              "Eólico",
+              "Ferrocarril",
+              "Aeronáutico",
+              "Hidráulico",
+              "Sanitario",
+            ].map((sector) => (
+              <article
+                key={sector}
+                className="rounded-xl border bg-background p-5 text-center font-semibold shadow-sm"
+              >
+                {sector}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-600">
+            Parque de máquinas
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+            Ocho máquinas, tres áreas de producción
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            El parque combina torneado, fresado y rectificado para cubrir
+            piezas de distinta complejidad.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["TC-01", "Torno CNC 2 ejes", "Torneado"],
+            ["TC-02", "Torno CNC con herramienta motorizada", "Torneado"],
+            ["TC-03", "Torno CNC de cabezal móvil", "Torneado"],
+            ["CM-01", "Centro vertical 3 ejes", "Fresado"],
+            ["CM-02", "Centro vertical 3 ejes", "Fresado"],
+            ["CM-03", "Centro de mecanizado 5 ejes", "Fresado"],
+            ["RE-01", "Rectificadora cilíndrica CNC", "Acabados"],
+            ["FC-01", "Fresadora convencional", "Fresado"],
+          ].map(([codigo, nombre, area]) => (
+            <article
+              key={codigo}
+              className="rounded-xl border bg-card p-5 shadow-sm"
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-600">
+                {codigo}
+              </p>
+              <h3 className="mt-2 font-semibold">{nombre}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{area}</p>
             </article>
           ))}
         </div>

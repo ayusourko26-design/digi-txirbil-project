@@ -42,7 +42,7 @@ export default async function PlantaPage() {
           Producción
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
-          Parte de producción
+          Partes e incidencias
         </h1>
         <p className="mt-2 text-muted-foreground">
           Registra las piezas y las paradas del turno de la máquina.

@@ -3,7 +3,6 @@ import { createClient } from "@/lib/supabase/server";
 import { InfoIcon } from "lucide-react";
 import Link from "next/link";
 
-// PANEL PROVISIONAL – aquí irá el panel de control (Sprint 4).
 export default async function ProtectedPage() {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
@@ -18,7 +17,7 @@ export default async function ProtectedPage() {
         Zona privada: solo la ven usuarios que han iniciado sesión.
       </div>
       <div>
-        <h1 className="font-bold text-2xl mb-2">Panel de planta</h1>
+        <h1 className="font-bold text-2xl mb-2">Panel de control</h1>
         <p className="text-muted-foreground">
           Sesión iniciada como <strong>{String(data.claims.email ?? "")}</strong>.
         </p>
