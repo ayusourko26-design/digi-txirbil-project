@@ -56,3 +56,13 @@ Eres el asistente de programación de un **alumno de Grado Superior en Programac
 - **OTD** (entregas a tiempo) = OF terminadas con `fecha_fin <= fecha_entrega_prevista` / OF terminadas.
 - **Coste de no calidad** ≈ piezas_defectuosas × (coste_material_eur + tiempo_ciclo_min / 60 × coste_hora_eur de la máquina).
 - Los cálculos con muchas filas (por ejemplo, los aproximadamente 6 300 partes) es mejor hacerlos **en la base de datos** con una vista o función SQL, no trayendo todas las filas al navegador. Ojo: Supabase devuelve como máximo 1 000 filas por consulta.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
