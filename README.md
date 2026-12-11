@@ -12,7 +12,7 @@
 ---
 
 ## 1. Qué es
-_En 3–4 líneas: qué problema de TXIRBIL resuelve tu plataforma y para quién._
+TXIRBIL Planta 4.0 es una plataforma web para gestionar la producción de TXIRBIL Mecanizados S.L. Reúne órdenes de fabricación, partes de producción, calidad, máquinas e incidencias en un mismo lugar. Dirección, calidad, operarios y clientes pueden consultar la información que necesitan según su rol, mientras la IA ayuda a clasificar incidencias y responder preguntas sobre la planta.
 
 ## 2. Funcionalidades
 _Marca lo que está terminado y añade capturas en `docs/capturas/`._
@@ -27,7 +27,23 @@ _Marca lo que está terminado y añade capturas en `docs/capturas/`._
 - [ ] Aviso legal, privacidad y cookies
 
 ## 3. Arquitectura
-_Dibuja (puede ser una imagen) quién habla con quién: navegador, Vercel (Next.js), Supabase (base de datos + Auth) y Gemini (IA). Indica dónde están guardadas las claves._
+
+```mermaid
+flowchart LR
+    Browser["Navegador"]
+    Vercel["Vercel · Next.js"]
+    Supabase["Supabase · Base de datos + Auth"]
+    Gemini["Gemini · IA"]
+
+    Browser -->|"Páginas y acciones"| Vercel
+    Browser -->|"Inicio de sesión y datos"| Supabase
+    Vercel -->|"Consultas desde el servidor"| Supabase
+    Vercel -->|"Petición de IA"| Gemini
+```
+
+- **Claves públicas de Supabase:** `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Se guardan en `.env.local` durante el desarrollo y en *Environment Variables* de Vercel al publicar.
+- **Clave secreta de Gemini:** `GOOGLE_GENERATIVE_AI_API_KEY` y el modelo `GEMINI_MODEL`. Se guardan en `.env.local` y en *Environment Variables* de Vercel, pero nunca llevan el prefijo `NEXT_PUBLIC_` porque solo se usan en el servidor.
+- **Clave de servicio de Supabase:** no se usa en la aplicación web. La contraseña de la base de datos se guarda en un gestor seguro, nunca en el repositorio.
 
 ## 4. Datos y analítica
 _Tablas usadas, KPI calculados y las 3 conclusiones de negocio más importantes que has descubierto._
